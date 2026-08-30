@@ -1,0 +1,1 @@
+Sample RFP sourced from a publicly available Kerala Government procurement document, used for demo/testing purposes.

@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ProcuriGuard - Web Frontend</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>ProcuriGuard</h1>
+      <p>Upload RFP and Vendor documents or paste text below, then click Analyze.</p>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form action="/analyze" method="post" enctype="multipart/form-data">
+        <div class="row">
+          <label>RFP File (optional):</label>
+          <input type="file" name="rfp_file" accept=".pdf,.docx,.txt">
+        </div>
+        <div class="row">
+          <label>Vendor File (optional):</label>
+          <input type="file" name="vendor_file" accept=".pdf,.docx,.txt">
+        </div>
+        <div class="row">
+          <label>Or paste RFP text:</label>
+          <textarea name="rfp_text" rows="10">{{ rfp_text or "" }}</textarea>
+        </div>
+        <div class="row">
+          <label>Or paste Vendor text:</label>
+          <textarea name="vendor_text" rows="10">{{ vendor_text or "" }}</textarea>
+        </div>
+        <div class="row">
+          <button type="submit">Analyze</button>
+        </div>
+      </form>
+
+      {% if result %}
+      <hr>
+      <h2>Summary</h2>
+      <pre>{{ result.summary | tojson(indent=2) }}</pre>
+
+      <h3>Clauses (first 10)</h3>
+      <ul>
+        {% for c in result.clauses[:10] %}
+        <li>{{ c }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Results (first 10)</h3>
+      <ul>
+        {% for r in result.results[:10] %}
+        <li>{{ r }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </div>
+  </body>
+  </html>
